@@ -1,0 +1,65 @@
+server:
+  port: 8080
+  servlet:
+    encoding:
+      charset: UTF-8
+      force: true
+      enabled: true
+spring:
+  datasource:
+    type: com.zaxxer.hikari.HikariDataSource
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://localhost:3306/dsfl?useUnicode=true&characterEncoding=utf-8&useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=GMT%2b8
+    username: root
+    password: "147258369."
+  date:
+    redis:
+      host: localhost
+      port: 6379
+      datebase: 0
+springdoc:
+  api-docs:
+    enabled: true
+    path: /v3/api-docs
+  swagger-ui:
+    path: /swagger-ui
+    tags-sorter: alpha
+    operations-sorter: alpha
+
+  group-configs:
+    - group: default
+      packages-to-scan: com.ansidale.webapp.controller
+      paths-to-match: /**
+
+knife4j:
+  enable: true
+  setting:
+    language: zh_cn
+
+    # 这里写你想默认展示的分组名称
+
+
+wxpay:
+  mch-id: 1665782537        # 商户号
+  mch-serial-no: 444  # 商户证书序列号
+  api-v3-key: A9h863a9h863a9h863a9h863a9h863a9       # APIv3密钥
+  private-key-path: apiclient_key.pem # 商户私钥文件路径
+  appid: wxe88aaa7301b9c923         # 小程序 appid
+  wx-public-key: public_key.pem
+  wx-public-key-id: PUB_KEY_ID_0116657825372025102400382165001400
+  notify-url: https://1135sb5om7016.vicp.fun/api/pay/notify # 支付回调地址
+  #开启逻辑删除全局配置
+mybatis-plus:
+  global-config:
+    db-config:
+      logic-delete-field: isDeleted
+      logic-delete-value: 1
+      logic-not-delete-value: 0
+
+aliyun:
+  sms:
+    access-key-id: LTAI5tE5ZgbTr6Nu982pAs6t
+    access-key-secret: 6rBPqldLip1H4AkMUWpmSfUcLOaKJE
+    endpoint: dysmsapi.aliyuncs.com
+
+

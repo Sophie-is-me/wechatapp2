@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ansidale.webadmin.mapper.OrdersMapper">
+
+    <resultMap id="BaseResultMap" type="com.ansidale.entity.Orders">
+        <id property="id" column="id" jdbcType="BIGINT"/>
+        <result property="userId" column="user_id" jdbcType="BIGINT"/>
+        <result property="orderStatus" column="order_status" jdbcType="TINYINT"/>
+        <result property="totalPrice" column="total_price" jdbcType="DECIMAL"/>
+        <result property="createTime" column="create_time" jdbcType="TIMESTAMP"/>
+        <result property="updateTime" column="update_time" jdbcType="TIMESTAMP"/>
+        <result property="trackingNumber" column="tracking_number" jdbcType="VARCHAR"/>
+        <result property="outTradeNo" column="out_trade_no" jdbcType="VARCHAR"/>
+        <result property="addressId" column="address_id" jdbcType="BIGINT"/>
+        <result property="totalPoints" column="total_points" jdbcType="INTEGER"/>
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        id
+        ,user_id,order_status,
+        total_price,total_count,cancel_time,
+        create_time,update_time
+    </sql>
+
+
+    <resultMap id="OrderVoMap" type="com.ansidale.webadmin.vo.OrderVo">
+
+        <!-- 基础字段映射 -->
+        <id property="id" column="id"/>
+        <result property="outTradeNo" column="out_trade_no"/>
+        <result property="orderStatus" column="order_status"/>
+        <result property="totalPrice" column="total_price"/>
+        <result property="totalPoints" column="total_points"/>
+        <result property="trackingNumber" column="tracking_number"/>
+        <result property="createTime" column="create_time"/>
+        <result property="receiverName" column="receiver_name"/>
+        <result property="phone" column="phone"/>
+        <result property="provinceId" column="province_id"/>
+        <result property="cityId" column="city_id"/>
+        <result property="countyId" column="county_id"/>
+        <result property="address" column="address"/>
+
+
+        <!-- 一对一：商品信息 -->
+        <association property="productVo" javaType="com.ansidale.webadmin.vo.productVo">
+            <result property="name" column="product_name"/>
+            <result property="description" column="description"/>
+            <result property="price" column="price"/>
+            <result property="points" column="points"/>
+            <result property="imageUrl" column="image_url"/>
+            <result property="productCount" column="product_count"/>
+        </association>
+
+    </resultMap>
+
+
+    <select id="DataEcho" resultMap="OrderVoMap">
+        select o.id,
+        o.out_trade_no,
+        o.order_status,
+        o.total_price,
+        o.total_points,
+        o.tracking_number,
+        o.create_time,
+        o.receiver_name,
+        o.phone,
+        o.province_id,
+        o.city_id,
+        o.county_id,
+        o.address,
+
+        p.name as product_name,
+        p.description,
+        oi.product_price as price,
+        oi.product_points as points,
+        p.image_url,
+        oi.product_count
+
+
+        from orders o
+        left join order_item oi on oi.id = o.id
+        left join product p on oi.product_id = p.id
+        <where>
+            <if test="orderId != null">
+                o.id = #{orderId}
+            </if>
+        </where>
+        order by o.create_time desc
+    </select>
+
+        </mapper>

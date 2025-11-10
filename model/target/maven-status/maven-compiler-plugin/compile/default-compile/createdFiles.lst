@@ -1,0 +1,12 @@
+com\ansidale\entity\UserAddress.class
+com\ansidale\entity\Cart.class
+com\ansidale\entity\UserPoints.class
+com\ansidale\entity\CityInfo.class
+com\ansidale\entity\OrderOperatorLog.class
+com\ansidale\entity\OrderItem.class
+com\ansidale\entity\Orders.class
+com\ansidale\entity\ProvinceInfo.class
+com\ansidale\entity\UserProfile.class
+com\ansidale\entity\DistrictInfo.class
+com\ansidale\entity\ProductPayType.class
+com\ansidale\entity\Product.class

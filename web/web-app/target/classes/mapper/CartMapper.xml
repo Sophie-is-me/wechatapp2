@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ansidale.webapp.mapper.CartMapper">
+
+    <resultMap id="BaseResultMap" type="com.ansidale.entity.Cart">
+            <id property="id" column="id" jdbcType="BIGINT"/>
+            <result property="userId" column="user_id" jdbcType="BIGINT"/>
+            <result property="productId" column="product_id" jdbcType="BIGINT"/>
+            <result property="quantity" column="quantity" jdbcType="INTEGER"/>
+            <result property="selected" column="selected" jdbcType="TINYINT"/>
+            <result property="totalPrice" column="total_price" jdbcType="DECIMAL"/>
+            <result property="totalPoints" column="total_points" jdbcType="INTEGER"/>
+            <result property="createTime" column="create_time" jdbcType="TIMESTAMP"/>
+            <result property="updateTime" column="update_time" jdbcType="TIMESTAMP"/>
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        id,user_id,product_id,
+        quantity,selected,total_price,
+        total_points,create_time,update_time
+    </sql>
+</mapper>

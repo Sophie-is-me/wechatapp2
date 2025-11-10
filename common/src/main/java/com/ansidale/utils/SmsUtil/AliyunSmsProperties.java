@@ -1,0 +1,12 @@
+package com.ansidale.utils.SmsUtil;
+
+import lombok.Data;
+import org.springframework.boot.context.properties.ConfigurationProperties;
+
+@Data
+@ConfigurationProperties(prefix = "aliyun.sms")
+public class AliyunSmsProperties {
+    private String accessKeyId;
+    private String accessKeySecret;
+    private String endpoint;
+}

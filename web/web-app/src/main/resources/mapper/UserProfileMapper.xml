@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ansidale.webapp.mapper.UserProfileMapper">
+
+    <resultMap id="BaseResultMap" type="com.ansidale.entity.UserProfile">
+            <id property="id" column="id" jdbcType="BIGINT"/>
+            <result property="realName" column="real_name" jdbcType="VARCHAR"/>
+            <result property="nickname" column="nickname" jdbcType="VARCHAR"/>
+            <result property="phone" column="phone" jdbcType="VARCHAR"/>
+            <result property="avatar" column="avatar" jdbcType="VARCHAR"/>
+            <result property="birthday" column="birthday" jdbcType="DATE"/>
+            <result property="idCard" column="id_card" jdbcType="VARCHAR"/>
+            <result property="gender" column="gender" jdbcType="OTHER"/>
+            <result property="createTime" column="create_time" jdbcType="TIMESTAMP"/>
+            <result property="updateTime" column="update_time" jdbcType="TIMESTAMP"/>
+    </resultMap>
+
+    <sql id="Base_Column_List">
+        id,real_name,nickname,
+        phone,avatar,birthday,
+        id_card,gender,create_time,
+        update_time
+    </sql>
+    <select id="selectOneByPhone" resultType="com.ansidale.entity.UserProfile">
+
+        select id,
+               real_name,
+               nickname,
+               avatar,
+               phone,
+               birthday,
+               id_card,
+               gender,
+               password,
+               role
+        from user_profile
+        where phone = #{phone}
+
+    </select>
+</mapper>
