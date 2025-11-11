@@ -13,4 +13,7 @@ public class LoginUser {
         this.openId = openId;
     }
 
+    public String getPhone() {
+        return null;
+    }
 }

@@ -16,4 +16,5 @@ com\ansidale\utils\loginconfig\LoginUser.class
 com\ansidale\utils\loginconfig\WebMvcConfiguration$WebConfig.class
 com\ansidale\utils\SmsUtil\AliyunSmsConfiguraion.class
 com\ansidale\utils\SmsUtil\CodeGenerator.class
+com\ansidale\utils\util\OrderNoUtil.class
 com\ansidale\utils\allresult\GlobalExceptionHandler.class

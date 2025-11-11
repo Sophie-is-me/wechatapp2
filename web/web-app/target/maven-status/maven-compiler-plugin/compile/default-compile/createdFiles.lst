@@ -7,6 +7,7 @@ com\ansidale\webapp\config\OpenApiConfig.class
 com\ansidale\webapp\controller\UserController.class
 com\ansidale\webapp\vo\LoginResponseVo.class
 com\ansidale\webapp\mapper\UserProfileMapper.class
+com\ansidale\webapp\service\impl\WxLoginService.class
 com\ansidale\webapp\config\MyMetaObjectHandler.class
 com\ansidale\webapp\service\SmsService.class
 com\ansidale\webapp\service\CartService.class
@@ -32,18 +33,17 @@ com\ansidale\webapp\service\impl\WxPayServiceImpl.class
 com\ansidale\webapp\service\DistrictInfoService.class
 com\ansidale\webapp\service\OrdersService.class
 com\ansidale\webapp\controller\CartController.class
-com\ansidale\webapp\controller\WxPayController$PayRequest.class
 com\ansidale\webapp\service\UserPointsService.class
 com\ansidale\webapp\service\impl\OrderItemServiceImpl.class
 com\ansidale\webapp\service\ProvinceInfoService.class
 com\ansidale\webapp\service\impl\UserProfileServiceImpl.class
 com\ansidale\webapp\service\ProductPayTypeService.class
 com\ansidale\webapp\vo\SmsUpdatePasswordVo.class
+com\ansidale\webapp\Dto\WxLoginDto.class
 com\ansidale\webapp\vo\UserAddressVo.class
 com\ansidale\webapp\service\OrderItemService.class
 com\ansidale\webapp\mapper\ProductMapper.class
 com\ansidale\webapp\service\impl\LoginServiceImpl.class
-com\ansidale\webapp\config\WechatPayConfig.class
 com\ansidale\webapp\service\UserProfileService.class
 com\ansidale\webapp\mapper\OrderItemMapper.class
 com\ansidale\webapp\vo\LoginVo.class
